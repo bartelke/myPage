@@ -3,10 +3,16 @@
     <nav>
       <ul class="nav-links">
         <li>
-          <router-link to="/" exact-active-class="active">Home</router-link>
+          <router-link to="/" exact-active-class="active">About me</router-link>
         </li>
         <li>
-          <router-link to="/about" exact-active-class="active">About me</router-link>
+          <router-link to="/mycv" exact-active-class="active">My CV</router-link>
+        </li>
+        <li>
+          <router-link to="/hobbies" exact-active-class="active">My hobbies</router-link>
+        </li>
+        <li>
+          <router-link to="/contactme" exact-active-class="active">Contact me</router-link>
         </li>
       </ul>
 
@@ -15,13 +21,13 @@
           {{ isDark ? '🌙' : '☀️' }}
         </button>
 
-        <div class="language-select" @click="toggleDropdown" tabindex="0" @blur="closeDropdown">
+        <!-- <div class="language-select" @click="toggleDropdown" tabindex="0" @blur="closeDropdown">
           <button class="lang-button" type="button">
             {{ selectedLang.toUpperCase() }}
             <span class="arrow" :class="{ open: dropdownOpen }">▼</span>
-          </button>
+          </button> -->
 
-          <ul v-if="dropdownOpen" class="dropdown">
+        <!-- <ul v-if="dropdownOpen" class="dropdown">
             <li
               v-for="lang in languages"
               :key="lang"
@@ -30,8 +36,8 @@
             >
               {{ lang.toUpperCase() }}
             </li>
-          </ul>
-        </div>
+          </ul> -->
+        <!-- </div> -->
       </div>
     </nav>
   </header>
@@ -40,14 +46,6 @@
 <script>
 export default {
   name: 'Header',
-  data() {
-    return {
-      dropdownOpen: false,
-      selectedLang: 'pl',
-      languages: ['pl', 'en'],
-      isDark: false,
-    }
-  },
   mounted() {
     // Inicjalizacja tematu z localStorage lub systemowego
     const savedTheme = localStorage.getItem('theme')
@@ -207,7 +205,7 @@ nav a.active {
   background-color: var(--color-background-soft);
   border: 1px solid var(--color-border);
   border-radius: 6px;
-  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
   list-style: none;
   padding: 0.25rem 0;
   margin: 0;
